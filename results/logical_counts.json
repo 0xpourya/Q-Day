@@ -1,0 +1,29 @@
+{
+  "rsa2048-qday": {
+    "numQubits": 10248,
+    "tCount": 819,
+    "rotationCount": 1639,
+    "rotationDepth": 821,
+    "cczCount": 6227655488,
+    "ccixCount": 0,
+    "measurementCount": 7604062384
+  },
+  "ecdlp256-qday": {
+    "numQubits": 5143,
+    "tCount": 32,
+    "rotationCount": 418,
+    "rotationDepth": 34,
+    "cczCount": 405977544,
+    "ccixCount": 0,
+    "measurementCount": 316065534
+  },
+  "aes128-grover-iteration-qday": {
+    "numQubits": 765,
+    "tCount": 0,
+    "rotationCount": 0,
+    "rotationDepth": 0,
+    "cczCount": 292278,
+    "ccixCount": 0,
+    "measurementCount": 294080
+  }
+}
