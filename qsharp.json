@@ -1,0 +1,7 @@
+{
+    "author": "0xpourya",
+    "license": "MIT",
+    "lints": [
+        { "lint": "needlessParens", "level": "allow" }
+    ]
+}
