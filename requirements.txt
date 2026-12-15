@@ -1,0 +1,5 @@
+qdk[qre]==1.35.0
+matplotlib
+pandas
+sympy
+pytest
