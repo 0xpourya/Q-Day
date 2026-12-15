@@ -1,0 +1,82 @@
+{
+  "rsa": {
+    "N": 3233,
+    "factors": [
+      53,
+      61
+    ],
+    "shots": 6,
+    "log": [
+      "shot 1: g=2553, measured y=4516943/2^24, order r=130",
+      "         g^(r/2) = -1 mod N, retrying",
+      "shot 2: g=1048, measured y=5807498/2^24, order r=52",
+      "         g^(r/2) = -1 mod N, retrying",
+      "shot 3: g=3040, measured y=14776856/2^24, order r=780",
+      "         g^(r/2) = -1 mod N, retrying",
+      "shot 4: g=1470, measured y=11937635/2^24, order r=None",
+      "shot 5: g=2830, measured y=1806777/2^24, order r=260",
+      "         g^(r/2) = -1 mod N, retrying",
+      "shot 6: g=3032, measured y=14755347/2^24, order r=780",
+      "         gcd(g^(r/2) - 1, N) = 53"
+    ],
+    "seconds": 4.1
+  },
+  "ecdlp": {
+    "curve": {
+      "p": 157,
+      "a": 24,
+      "b": 115,
+      "G": [
+        77,
+        29
+      ],
+      "order": 181
+    },
+    "Q": [
+      10,
+      141
+    ],
+    "secret": 60,
+    "recovered": 60,
+    "shots": 1,
+    "exceptional_additions": 0,
+    "seconds": 7.0
+  },
+  "grover": {
+    "unknown_bits": 6,
+    "iterations": 6,
+    "predicted_success": 0.9965856807867991,
+    "true_key": "3ca33472d7fbe17a0129389332e605fb",
+    "found_key": "3ca33472d7fbe17a0129389332e605fb",
+    "success": true,
+    "seconds": 32.6
+  },
+  "lwe": {
+    "n": 8,
+    "m": 10,
+    "q": 3329,
+    "iterations": 12,
+    "found": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "secret": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "success": true,
+    "seconds": 4.2
+  }
+}
