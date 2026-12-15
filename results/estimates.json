@@ -1,0 +1,785 @@
+{
+  "workloads": [
+    {
+      "key": "rsa2048-qday",
+      "title": "RSA-2048 \u00b7 this repo",
+      "source": "src/RSA.qs",
+      "counts": {
+        "numQubits": 10248,
+        "tCount": 819,
+        "rotationCount": 1639,
+        "rotationDepth": 821,
+        "cczCount": 6227655488,
+        "ccixCount": 0,
+        "measurementCount": 7604062384
+      },
+      "shots": 1.0,
+      "note": "windowed exponentiation, 2n exponent bits, windows 5/5"
+    },
+    {
+      "key": "ecdlp256-qday",
+      "title": "secp256k1 \u00b7 this repo",
+      "source": "src/EllipticCurve.qs",
+      "counts": {
+        "numQubits": 5143,
+        "tCount": 32,
+        "rotationCount": 418,
+        "rotationDepth": 34,
+        "cczCount": 405977544,
+        "ccixCount": 0,
+        "measurementCount": 316065534
+      },
+      "shots": 1.0,
+      "note": "Kaliski inversion, 16-bit lookup windows"
+    },
+    {
+      "key": "rsa2048-gidney-ekera-2019",
+      "title": "RSA-2048 \u00b7 Gidney\u2013Eker\u00e5 2019",
+      "source": "arXiv:1905.09749",
+      "counts": {
+        "numQubits": 6190,
+        "cczCount": 2600000000
+      },
+      "shots": 1.0,
+      "note": "20M physical qubits, 8 h in the paper"
+    },
+    {
+      "key": "rsa2048-gidney-2025",
+      "title": "RSA-2048 \u00b7 Gidney 2025",
+      "source": "arXiv:2505.15917",
+      "counts": {
+        "numQubits": 1409,
+        "cczCount": 6500000000
+      },
+      "shots": 9.2,
+      "note": "897,864 physical qubits, 4.96 days in the paper"
+    },
+    {
+      "key": "rsa2048-cat-2026",
+      "title": "RSA-2048 \u00b7 cat qubits 2026",
+      "source": "arXiv:2610.37839",
+      "counts": {
+        "numQubits": 1433,
+        "cczCount": 759250125
+      },
+      "shots": 9.6,
+      "note": "22,593 cat qubits, 3.14 days in the paper"
+    },
+    {
+      "key": "ecdlp256-google-2026-a",
+      "title": "secp256k1 \u00b7 Google 2026 (low width)",
+      "source": "arXiv:2603.28846",
+      "counts": {
+        "numQubits": 1200,
+        "cczCount": 90000000
+      },
+      "shots": 1.0,
+      "note": "< 500k physical qubits, minutes in the paper"
+    },
+    {
+      "key": "ecdlp256-google-2026-b",
+      "title": "secp256k1 \u00b7 Google 2026 (low gates)",
+      "source": "arXiv:2603.28846",
+      "counts": {
+        "numQubits": 1450,
+        "cczCount": 70000000
+      },
+      "shots": 1.0,
+      "note": "< 500k physical qubits, minutes in the paper"
+    },
+    {
+      "key": "ecdlp256-ions-2026",
+      "title": "secp256k1 \u00b7 trapped-ion 2026",
+      "source": "IACR ePrint 2026/1916",
+      "counts": {
+        "numQubits": 1450,
+        "cczCount": 40000000
+      },
+      "shots": 1.0,
+      "note": "19,397 physical qubits, 25.7 days in the paper"
+    },
+    {
+      "key": "curve25519-luo-costello",
+      "title": "Curve25519 \u00b7 Luo\u2013Costello",
+      "source": "PQCSmith summary, Dec 2026",
+      "counts": {
+        "numQubits": 1189,
+        "cczCount": 47199530
+      },
+      "shots": 1.0,
+      "note": ""
+    }
+  ],
+  "physical": [
+    {
+      "workload": "rsa2048-qday",
+      "profile": "Superconducting, p=10\u207b\u00b3 (Google-class)",
+      "physical_qubits": 39956503,
+      "runtime_seconds": 814898.352251,
+      "expected_seconds": 814898.352251,
+      "frontier": [
+        [
+          39956503,
+          814898.352251
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-qday",
+      "profile": "Superconducting, p=10\u207b\u2074 (optimistic)",
+      "physical_qubits": 9609828,
+      "runtime_seconds": 394305.654315,
+      "expected_seconds": 394305.654315,
+      "frontier": [
+        [
+          9609828,
+          394305.654315
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-qday",
+      "profile": "Neutral atoms",
+      "physical_qubits": 40137464,
+      "runtime_seconds": 17112865.931742,
+      "expected_seconds": 17112865.931742,
+      "frontier": [
+        [
+          40137464,
+          17112865.931742
+        ],
+        [
+          40175864,
+          17112865.397271
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-qday",
+      "profile": "Trapped ions",
+      "physical_qubits": 9609828,
+      "runtime_seconds": 201095883.70064998,
+      "expected_seconds": 201095883.70064998,
+      "frontier": [
+        [
+          9609828,
+          201095883.70064998
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-qday",
+      "profile": "Majorana, p=10\u207b\u2076 (Microsoft roadmap)",
+      "physical_qubits": 6748544,
+      "runtime_seconds": 1288065.137429,
+      "expected_seconds": 1288065.137429,
+      "frontier": [
+        [
+          6748544,
+          1288065.137429
+        ],
+        [
+          6763920,
+          1051481.74484
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-qday",
+      "profile": "Superconducting, p=10\u207b\u00b3 (Google-class)",
+      "physical_qubits": 15309761,
+      "runtime_seconds": 41417.975484,
+      "expected_seconds": 41417.975484,
+      "frontier": [
+        [
+          15309761,
+          41417.975484
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-qday",
+      "profile": "Superconducting, p=10\u207b\u2074 (optimistic)",
+      "physical_qubits": 3689030,
+      "runtime_seconds": 19941.988196,
+      "expected_seconds": 19941.988196,
+      "frontier": [
+        [
+          3689030,
+          19941.988196
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-qday",
+      "profile": "Neutral atoms",
+      "physical_qubits": 15477750,
+      "runtime_seconds": 869777.504442,
+      "expected_seconds": 869777.504442,
+      "frontier": [
+        [
+          15477750,
+          869777.504442
+        ],
+        [
+          15537610,
+          869777.485164
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-qday",
+      "profile": "Trapped ions",
+      "physical_qubits": 3689030,
+      "runtime_seconds": 10170413.97996,
+      "expected_seconds": 10170413.97996,
+      "frontier": [
+        [
+          3689030,
+          10170413.97996
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-qday",
+      "profile": "Majorana, p=10\u207b\u2076 (Microsoft roadmap)",
+      "physical_qubits": 2046730,
+      "runtime_seconds": 59825.965914,
+      "expected_seconds": 59825.965914,
+      "frontier": [
+        [
+          2046730,
+          59825.965914
+        ],
+        [
+          2051162,
+          49087.970944
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-gidney-ekera-2019",
+      "profile": "Superconducting, p=10\u207b\u00b3 (Google-class)",
+      "physical_qubits": 21212692,
+      "runtime_seconds": 226200.0,
+      "expected_seconds": 226200.0,
+      "frontier": [
+        [
+          21212692,
+          226200.0
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-gidney-ekera-2019",
+      "profile": "Superconducting, p=10\u207b\u2074 (optimistic)",
+      "physical_qubits": 5833616,
+      "runtime_seconds": 117000.0,
+      "expected_seconds": 117000.0,
+      "frontier": [
+        [
+          5833616,
+          117000.0
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-gidney-ekera-2019",
+      "profile": "Neutral atoms",
+      "physical_qubits": 21483284,
+      "runtime_seconds": 4750200.0,
+      "expected_seconds": 4750200.0,
+      "frontier": [
+        [
+          21483284,
+          4750200.0
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-gidney-ekera-2019",
+      "profile": "Trapped ions",
+      "physical_qubits": 5833616,
+      "runtime_seconds": 59670000.0,
+      "expected_seconds": 59670000.0,
+      "frontier": [
+        [
+          5833616,
+          59670000.0
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-gidney-ekera-2019",
+      "profile": "Majorana, p=10\u207b\u2076 (Microsoft roadmap)",
+      "physical_qubits": 2570956,
+      "runtime_seconds": 304200.0,
+      "expected_seconds": 304200.0,
+      "frontier": [
+        [
+          2570956,
+          304200.0
+        ],
+        [
+          2601708,
+          249600.0
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-gidney-2025",
+      "profile": "Superconducting, p=10\u207b\u00b3 (Google-class)",
+      "physical_qubits": 4948582,
+      "runtime_seconds": 565500.0,
+      "expected_seconds": 5202600.0,
+      "frontier": [
+        [
+          4948582,
+          565500.0
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-gidney-2025",
+      "profile": "Superconducting, p=10\u207b\u2074 (optimistic)",
+      "physical_qubits": 1545194,
+      "runtime_seconds": 292500.0,
+      "expected_seconds": 2691000.0,
+      "frontier": [
+        [
+          1545194,
+          292500.0
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-gidney-2025",
+      "profile": "Neutral atoms",
+      "physical_qubits": 5214566,
+      "runtime_seconds": 11875500.0,
+      "expected_seconds": 109254599.99999999,
+      "frontier": [
+        [
+          5214566,
+          11875500.0
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-gidney-2025",
+      "profile": "Trapped ions",
+      "physical_qubits": 1545194,
+      "runtime_seconds": 149175000.0,
+      "expected_seconds": 1372410000.0,
+      "frontier": [
+        [
+          1545194,
+          149175000.0
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-gidney-2025",
+      "profile": "Majorana, p=10\u207b\u2076 (Microsoft roadmap)",
+      "physical_qubits": 703102,
+      "runtime_seconds": 760500.0,
+      "expected_seconds": 6996599.999999999,
+      "frontier": [
+        [
+          703102,
+          760500.0
+        ],
+        [
+          733854,
+          624000.0
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-cat-2026",
+      "profile": "Superconducting, p=10\u207b\u00b3 (Google-class)",
+      "physical_qubits": 4359943,
+      "runtime_seconds": 61499.260125,
+      "expected_seconds": 590392.8972,
+      "frontier": [
+        [
+          4359943,
+          61499.260125
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-cat-2026",
+      "profile": "Superconducting, p=10\u207b\u2074 (optimistic)",
+      "physical_qubits": 1197515,
+      "runtime_seconds": 29610.754875,
+      "expected_seconds": 284263.24679999996,
+      "frontier": [
+        [
+          1197515,
+          29610.754875
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-cat-2026",
+      "profile": "Neutral atoms",
+      "physical_qubits": 4581255,
+      "runtime_seconds": 1291484.462625,
+      "expected_seconds": 12398250.8412,
+      "frontier": [
+        [
+          4581255,
+          1291484.462625
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-cat-2026",
+      "profile": "Trapped ions",
+      "physical_qubits": 1197515,
+      "runtime_seconds": 15101484.98625,
+      "expected_seconds": 144974255.868,
+      "frontier": [
+        [
+          1197515,
+          15101484.98625
+        ]
+      ]
+    },
+    {
+      "workload": "rsa2048-cat-2026",
+      "profile": "Majorana, p=10\u207b\u2076 (Microsoft roadmap)",
+      "physical_qubits": 640351,
+      "runtime_seconds": 88832.264625,
+      "expected_seconds": 852789.7403999999,
+      "frontier": [
+        [
+          640351,
+          88832.264625
+        ],
+        [
+          656895,
+          72888.012
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-google-2026-a",
+      "profile": "Superconducting, p=10\u207b\u00b3 (Google-class)",
+      "physical_qubits": 3142395,
+      "runtime_seconds": 6750.0,
+      "expected_seconds": 6750.0,
+      "frontier": [
+        [
+          3142395,
+          6750.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-google-2026-a",
+      "profile": "Superconducting, p=10\u207b\u2074 (optimistic)",
+      "physical_qubits": 980723,
+      "runtime_seconds": 3510.0,
+      "expected_seconds": 3510.0,
+      "frontier": [
+        [
+          980723,
+          3510.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-google-2026-a",
+      "profile": "Neutral atoms",
+      "physical_qubits": 3323131,
+      "runtime_seconds": 141750.0,
+      "expected_seconds": 141750.0,
+      "frontier": [
+        [
+          3323131,
+          141750.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-google-2026-a",
+      "profile": "Trapped ions",
+      "physical_qubits": 980723,
+      "runtime_seconds": 1790100.0,
+      "expected_seconds": 1790100.0,
+      "frontier": [
+        [
+          980723,
+          1790100.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-google-2026-a",
+      "profile": "Majorana, p=10\u207b\u2076 (Microsoft roadmap)",
+      "physical_qubits": 511115,
+      "runtime_seconds": 10530.0,
+      "expected_seconds": 10530.0,
+      "frontier": [
+        [
+          511115,
+          10530.0
+        ],
+        [
+          515547,
+          8640.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-google-2026-b",
+      "profile": "Superconducting, p=10\u207b\u00b3 (Google-class)",
+      "physical_qubits": 3779385,
+      "runtime_seconds": 5250.0,
+      "expected_seconds": 5250.0,
+      "frontier": [
+        [
+          3779385,
+          5250.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-google-2026-b",
+      "profile": "Superconducting, p=10\u207b\u2074 (optimistic)",
+      "physical_qubits": 1135353,
+      "runtime_seconds": 2730.0,
+      "expected_seconds": 2730.0,
+      "frontier": [
+        [
+          1135353,
+          2730.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-google-2026-b",
+      "profile": "Neutral atoms",
+      "physical_qubits": 3960121,
+      "runtime_seconds": 110250.0,
+      "expected_seconds": 110250.0,
+      "frontier": [
+        [
+          3960121,
+          110250.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-google-2026-b",
+      "profile": "Trapped ions",
+      "physical_qubits": 1135353,
+      "runtime_seconds": 1392300.0,
+      "expected_seconds": 1392300.0,
+      "frontier": [
+        [
+          1135353,
+          1392300.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-google-2026-b",
+      "profile": "Majorana, p=10\u207b\u2076 (Microsoft roadmap)",
+      "physical_qubits": 609545,
+      "runtime_seconds": 8190.0,
+      "expected_seconds": 8190.0,
+      "frontier": [
+        [
+          609545,
+          8190.0
+        ],
+        [
+          613977,
+          6720.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-ions-2026",
+      "profile": "Superconducting, p=10\u207b\u00b3 (Google-class)",
+      "physical_qubits": 3775545,
+      "runtime_seconds": 3000.0,
+      "expected_seconds": 3000.0,
+      "frontier": [
+        [
+          3775545,
+          3000.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-ions-2026",
+      "profile": "Superconducting, p=10\u207b\u2074 (optimistic)",
+      "physical_qubits": 1055893,
+      "runtime_seconds": 1560.0,
+      "expected_seconds": 1560.0,
+      "frontier": [
+        [
+          1055893,
+          1560.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-ions-2026",
+      "profile": "Neutral atoms",
+      "physical_qubits": 3960121,
+      "runtime_seconds": 63000.0,
+      "expected_seconds": 63000.0,
+      "frontier": [
+        [
+          3960121,
+          63000.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-ions-2026",
+      "profile": "Trapped ions",
+      "physical_qubits": 1055893,
+      "runtime_seconds": 795600.0,
+      "expected_seconds": 795600.0,
+      "frontier": [
+        [
+          1055893,
+          795600.0
+        ]
+      ]
+    },
+    {
+      "workload": "ecdlp256-ions-2026",
+      "profile": "Majorana, p=10\u207b\u2076 (Microsoft roadmap)",
+      "physical_qubits": 609545,
+      "runtime_seconds": 4680.0,
+      "expected_seconds": 4680.0,
+      "frontier": [
+        [
+          609545,
+          4680.0
+        ],
+        [
+          613977,
+          3840.0
+        ]
+      ]
+    },
+    {
+      "workload": "curve25519-luo-costello",
+      "profile": "Superconducting, p=10\u207b\u00b3 (Google-class)",
+      "physical_qubits": 3114917,
+      "runtime_seconds": 3539.96475,
+      "expected_seconds": 3539.96475,
+      "frontier": [
+        [
+          3114917,
+          3539.96475
+        ]
+      ]
+    },
+    {
+      "workload": "curve25519-luo-costello",
+      "profile": "Superconducting, p=10\u207b\u2074 (optimistic)",
+      "physical_qubits": 907049,
+      "runtime_seconds": 1840.78167,
+      "expected_seconds": 1840.78167,
+      "frontier": [
+        [
+          907049,
+          1840.78167
+        ]
+      ]
+    },
+    {
+      "workload": "curve25519-luo-costello",
+      "profile": "Neutral atoms",
+      "physical_qubits": 3295653,
+      "runtime_seconds": 74339.25975,
+      "expected_seconds": 74339.25975,
+      "frontier": [
+        [
+          3295653,
+          74339.25975
+        ]
+      ]
+    },
+    {
+      "workload": "curve25519-luo-costello",
+      "profile": "Trapped ions",
+      "physical_qubits": 907049,
+      "runtime_seconds": 938798.6517,
+      "expected_seconds": 938798.6517,
+      "frontier": [
+        [
+          907049,
+          938798.6517
+        ]
+      ]
+    },
+    {
+      "workload": "curve25519-luo-costello",
+      "profile": "Majorana, p=10\u207b\u2076 (Microsoft roadmap)",
+      "physical_qubits": 506869,
+      "runtime_seconds": 5522.34501,
+      "expected_seconds": 5522.34501,
+      "frontier": [
+        [
+          506869,
+          5522.34501
+        ],
+        [
+          511301,
+          4531.15488
+        ]
+      ]
+    }
+  ],
+  "grover_aes128": [
+    {
+      "key_bits": 128,
+      "toffolis_per_iteration": 292278,
+      "logical_qubits": 765,
+      "iterations": 1.4488038916154245e+19,
+      "serial_toffolis_log2": 81.80847784432443,
+      "maxdepth_log2": 40,
+      "parallel_machines_log2": 83.61695568864886,
+      "total_with_maxdepth_log2": 123.61695568864886
+    },
+    {
+      "key_bits": 128,
+      "toffolis_per_iteration": 292278,
+      "logical_qubits": 765,
+      "iterations": 1.4488038916154245e+19,
+      "serial_toffolis_log2": 81.80847784432443,
+      "maxdepth_log2": 64,
+      "parallel_machines_log2": 35.61695568864886,
+      "total_with_maxdepth_log2": 99.61695568864886
+    },
+    {
+      "key_bits": 128,
+      "toffolis_per_iteration": 292278,
+      "logical_qubits": 765,
+      "iterations": 1.4488038916154245e+19,
+      "serial_toffolis_log2": 81.80847784432443,
+      "maxdepth_log2": 96,
+      "parallel_machines_log2": 0.0,
+      "total_with_maxdepth_log2": 81.80847784432443
+    }
+  ],
+  "aes128_iteration_counts": {
+    "numQubits": 765,
+    "tCount": 0,
+    "rotationCount": 0,
+    "rotationDepth": 0,
+    "cczCount": 292278,
+    "ccixCount": 0,
+    "measurementCount": 294080
+  }
+}
